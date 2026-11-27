@@ -1,6 +1,6 @@
 'use strict';
 /* 한자 급수 공부 — 8급~5급 (한국어문회 배정한자·대표훈음, data/hanja.json)
- *  카드: 한자 먼저 → 넘김 시간의 절반이 지나면 훈음 → 책장 넘기듯 다음 장
+ *  카드: 한자 먼저 → 넘김 시간의 2/3 가 지나면 훈음 → 책장 넘기듯 다음 장
  *  4지선다: 훈음을 보고 한자 4개 중 고르기
  *  순서는 시작할 때마다 무작위. 기록은 남기지 않는다(설정만 이 기기에 저장).
  */
@@ -64,7 +64,7 @@ function settings() {
   $('title').textContent = '설정';
   $('view').innerHTML = `
     <div class="card-s"><h3>⏱️ 넘어가는 시간</h3><div class="seg" id="iv">${INTERVALS.map((s) => `<button data-v="${s}">${s}초</button>`).join('')}</div>
-      <p class="note">카드는 시간의 절반이 지나면 음과 뜻이 나타나요. 4지선다는 고르면 잠깐 정답을 보여 주고 바로 다음 문제로 가요.</p></div>
+      <p class="note">카드는 시간의 2/3가 지나면 음과 뜻이 나타나요(5초면 약 3.3초). 4지선다는 고르면 잠깐 정답을 보여 주고 바로 다음 문제로 가요.</p></div>
     <div class="card-s"><h3>ℹ️ 정보</h3><p class="note">한자와 음·뜻: 한국어문회 「급수별 배정한자(대표훈음)」 2020년 갱신본 — 8급 50자 · 7급Ⅱ 100자 · 7급 150자 · 6급Ⅱ 225자 · 6급 300자 · 5급Ⅱ 400자 · 5급 500자.<br>장단음 표시(:)는 빼고, 음·뜻이 여럿이면 ‘ · ’로 이어 보여 줘요.<br>공부 기록은 저장하지 않아요.</p></div>`;
   document.querySelectorAll('#iv button').forEach((b) => { b.classList.toggle('on', +b.dataset.v === S.interval); b.onclick = () => { S.interval = +b.dataset.v; save(); settings(); }; });
 }
@@ -152,7 +152,7 @@ function answer(k) {
   run.picked[run.i] = k; mark(k, true);
   run.answeredAt = run.elapsed;
 }
-// 시간 흐름: 멈춤이면 멈춤. 카드는 절반에 훈음, 끝에 다음 장. 문제는 고르면 1.2초 뒤, 못 고르면 정답을 1초 보여 주고 다음.
+// 시간 흐름: 멈춤이면 멈춤. 카드는 2/3 지점에 훈음, 끝에 다음 장. 문제는 고르면 1.2초 뒤, 못 고르면 정답을 1초 보여 주고 다음.
 function tick(t) {
   if (!run) return;
   const dt = t - run.last; run.last = t;
@@ -161,7 +161,7 @@ function tick(t) {
     const D = S.interval * 1000;
     $('bar').style.width = Math.min(100, run.elapsed / D * 100) + '%';
     if (run.mode === 'card') {
-      if (run.elapsed >= D / 2) $('mean')?.classList.add('show');
+      if (run.elapsed >= D * 2 / 3) $('mean')?.classList.add('show'); // 넘김 시간의 2/3 지점에 훈음
       if (run.elapsed >= D) go(1);
     } else if (run.answeredAt != null) {
       if (run.elapsed - run.answeredAt >= 1200) go(1);
