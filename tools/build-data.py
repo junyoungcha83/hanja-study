@@ -10,11 +10,16 @@ def clean(m):
     # 장단음 표시(:, (:))는 지우고, 여러 훈음은 ' · ' 로. 예: '쇠 금 | 성(姓) 김' → '쇠 금 · 성(姓) 김'
     parts = [re.sub(r'\(:\)|:', '', p).strip() for p in str(m).split('|')]
     return ' · '.join(p for p in parts if p)
+# 사용자 요청으로 공식 대표훈음과 다르게 보여 주는 것(공식 자료: 왼쪽 주석)
+OVERRIDES = {
+    '女': '여자 녀',   # 공식 대표훈음 '계집 녀' — 2026-11-27 사용자 요청으로 변경
+}
 out = {lv: [] for lv in LEVELS}
 for r in range(1, sh.nrows):
     lv = str(sh.cell_value(r, 1)).strip()
     if lv in out:
-        out[lv].append({'h': str(sh.cell_value(r, 2)).strip(), 'm': clean(sh.cell_value(r, 3))})
+        h = str(sh.cell_value(r, 2)).strip()
+        out[lv].append({'h': h, 'm': OVERRIDES.get(h, clean(sh.cell_value(r, 3)))})
 counts = {lv: len(v) for lv, v in out.items()}
 assert counts == {'80': 50, '72': 50, '70': 50, '62': 75, '60': 75, '52': 100, '50': 100}, counts
 allh = [x['h'] for v in out.values() for x in v]

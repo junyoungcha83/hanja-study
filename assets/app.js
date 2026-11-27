@@ -65,7 +65,7 @@ function settings() {
   $('view').innerHTML = `
     <div class="card-s"><h3>⏱️ 넘어가는 시간</h3><div class="seg" id="iv">${INTERVALS.map((s) => `<button data-v="${s}">${s}초</button>`).join('')}</div>
       <p class="note">카드는 시간의 2/3가 지나면 음과 뜻이 나타나요(5초면 약 3.3초). 4지선다는 고르면 잠깐 정답을 보여 주고 바로 다음 문제로 가요.</p></div>
-    <div class="card-s"><h3>ℹ️ 정보</h3><p class="note">한자와 음·뜻: 한국어문회 「급수별 배정한자(대표훈음)」 2020년 갱신본 — 8급 50자 · 7급Ⅱ 100자 · 7급 150자 · 6급Ⅱ 225자 · 6급 300자 · 5급Ⅱ 400자 · 5급 500자.<br>장단음 표시(:)는 빼고, 음·뜻이 여럿이면 ‘ · ’로 이어 보여 줘요.<br>공부 기록은 저장하지 않아요.</p></div>`;
+    <div class="card-s"><h3>ℹ️ 정보</h3><p class="note">한자와 음·뜻: 한국어문회 「급수별 배정한자(대표훈음)」 2020년 갱신본 — 8급 50자 · 7급Ⅱ 100자 · 7급 150자 · 6급Ⅱ 225자 · 6급 300자 · 5급Ⅱ 400자 · 5급 500자.<br>장단음 표시(:)는 빼고, 女는 ‘여자 녀’로 바꿔 보여 줘요(공식: 계집 녀). 음·뜻이 여럿이면 ‘ · ’로 이어 보여 줘요.<br>공부 기록은 저장하지 않아요.</p></div>`;
   document.querySelectorAll('#iv button').forEach((b) => { b.classList.toggle('on', +b.dataset.v === S.interval); b.onclick = () => { S.interval = +b.dataset.v; save(); settings(); }; });
 }
 
